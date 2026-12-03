@@ -91,19 +91,60 @@ How it was tested:
   build cache must stay off — on 22 Nov 2026 a cached Vercel build shipped a
   stale globals.css". Restored afterwards.
 
-## Pending the deploy (👤 owner)
+## Production deploy (2026-11-24)
 
-- [ ] **T12:** deploy 062 to production. On this first deploy, untick **"Use
-      existing Build Cache"**. That saves a Vercel cache without the stale
-      `.next/cache/turbopack` (~150–600 MB). Next would ignore that folder
-      anyway, but it is still restored and uploaded on every deploy.
-- [ ] **T13 (AC3, AC8):** run the post-deploy check (`spec/tech-stack.md` →
-      *Post-deploy check*):
-      - the commit contains the option;
-      - the published CSS has `.compare-dialog` and `.quick-chips`;
-      - the comparison window and the size picker have been opened.
-- [ ] **T14 (AC7):** record `buildingAt` → `ready` for the 062 deploy and for the
-      next ordinary deploy. Both must be < 5 min. Expected: ≤ ~80 s.
+The deploy was `dpl_A49nEkSxkq9fuFJnpfZuuwiy1c57`, commit `6db7b09` (merge of PR #223).
+Its state is READY.
+
+**Build log:**
+
+- `Restored build cache from previous deployment (H4t1dPnxYmQhmjsBafG3J8TUQ8Pr)`.
+  The checkbox was left ticked, and Vercel's caches applied as expected.
+- `- Experiments (use with caution): ⨯ turbopackFileSystemCacheForBuild`. The
+  option is active.
+- `✓ Compiled successfully in 9.9s`. On 22 Nov, with the reused cache, it was
+  7.7 s.
+- `Build Completed in /vercel/output [51s]`.
+- `Uploading build cache [376.14 MB]`, done in 7.0 s. The cache Vercel saves
+  still contains the `.next/cache/turbopack` that H4t1 wrote with the cache on.
+  Next no longer reads it.
+
+**Duration (AC7):** **63.7 s** `buildingAt` → `ready`. That is below the 67 s of
+the cached deploy on 22 Nov and the 80 s of the redeploy without cache, and far
+under the 5 min limit.
+
+**Post-deploy check (AC3, AC8)**, following `spec/tech-stack.md`. It was run
+from the browser on `www.mrgomatires.com`, browse-only.
+
+1. The deployment is the right one: READY, commit `6db7b09`, aliased to
+   `www.mrgomatires.com`.
+2. The published stylesheet `1uywjn3s59jcw.css` is **127 015 B**, the same size
+   as the local build. It contains `.compare-dialog`, `.compare-table`,
+   `.quick-chips`, `.size-picker-panel`, `.compare-tray` and `.search-ready`.
+3. The screens were opened for real:
+   - **`/tires`:** quick chips styled. Two tires were ticked to compare; the
+     tray is styled. The comparison window opened with its cards, switch, table
+     and "BEST" badges styled. The tray was cleared afterwards.
+   - **Home:** the size picker ("Choose the width" panel with grouped widths)
+     is styled.
+4. **Runtime errors** since the deploy: none.
+
+**Found on the way, not caused by 062:**
+
+- One tire's photo, `DSC00052.JPG` on `www.usedtires.online`, answers **404**
+  through `/_next/image`.
+- The comparison window shows it as a broken image. The tray shows an empty
+  thumbnail.
+- The catalog card for the same tire shows the generic photo instead.
+- The comparison window has no fallback for a missing photo. This is a
+  candidate for a small follow-up.
+
+**Still open:**
+
+- **T14 (second half):** time the next ordinary deploy to see the
+  steady-state cost.
+- **Optional:** one redeploy without build cache would drop the stale 376 MB
+  cache. Not urgent: Next ignores it, and the upload took only 7 s.
 
 ## Acceptance criteria
 
@@ -111,10 +152,10 @@ How it was tested:
 | -- | ------ | -------- |
 | AC1 | ✅ | T6: marker compiled; no Turbopack cache written |
 | AC2 | ✅ recorded | T2: **not reproduced locally**; closing on AC3 (owner's decision) |
-| AC3 | ⏳ pending deploy | T13 |
+| AC3 | ✅ | deploy `6db7b09`: option active in the log; published CSS has every rule |
 | AC4 | ✅ | dev restart 1458 → 149 ms |
 | AC5 | ✅ | guard fails with the setting flipped or deleted |
 | AC6 | ✅ | guard checks Next's schema and build code for the option |
-| AC7 | ⏳ pending deploy | baseline 67 s / 80 s; T14 |
-| AC8 | ⏳ pending deploy | section written in `tech-stack.md`; to be run in T13 |
+| AC7 | ✅ | 63.7 s (< 5 min); next ordinary deploy still to be timed |
+| AC8 | ✅ | post-deploy check run on 2026-11-24, outcome above |
 | AC9 | ✅ | JS and CSS identical; DoD below |

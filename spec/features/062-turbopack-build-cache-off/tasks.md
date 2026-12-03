@@ -129,10 +129,10 @@ completed. The tasks that need the owner (deploy, Vercel settings) are marked �
 
 ### After merge (👤 owner deploys)
 
-- [ ] **T12** — 👤 The owner deploys 062 to production. On this first deploy,
+- [x] **T12** — 👤 The owner deploys 062 to production. On this first deploy,
       untick "Use existing Build Cache" (plan § Data & flow).
       · check: the deployment is READY and its commit contains the flag.
-- [ ] **T13** — Run the post-deploy check on that deploy (AC3, AC8). From the
+- [x] **T13** — Run the post-deploy check on that deploy (AC3, AC8). From the
       browser, confirm the published CSS contains `.compare-dialog` and
       `.quick-chips`, and open the comparator and the size picker. Browse only:
       no cart, no forms; if the compare tray is used, clean it afterwards.

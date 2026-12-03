@@ -383,13 +383,13 @@ To be resumed after the two tracks above; no fixed order yet.
   The firewall rule was published on 2026-08-17 and verified: preview crawlers
   now get `200` while ordinary non-browser clients still get `429`.
   _Implemented; awaiting the Rich Results check after deploy._
-- 🟡 **Every deploy is built from scratch (`062-turbopack-build-cache-off`).**
+- ✅ **Every deploy is built from scratch (`062-turbopack-build-cache-off`, PR #223, deployed 2026-11-24).**
   On 2026-11-22 the production deploy of 049–061 reused the previous release's
   build cache and shipped the new JavaScript with the old `globals.css`: the
   comparison window went out unstyled and every check was green. Turbopack's
   build cache (on by default since Next 16.3) is now off, held by a guard test,
   and `tech-stack.md` has a post-deploy check. Shipped JS/CSS unchanged.
-  _Implemented; awaiting the first deploy and its post-deploy check._
+  _Deployed 2026-11-24: 63.7 s deploy, post-deploy check passed._
 - ⬜ **Document Stakeholders/Requirements** if formal sources appear.
 
 ## Recently delivered (context)
