@@ -6,29 +6,16 @@ import { useCart } from '@/app/context/CartContext';
 import { WhatsAppIcon } from '@/app/ui/icons/WhatsAppIcon';
 import CartModal from '@/app/ui/sections/CartModal/CartModal';
 
+import { quoteMessage } from './quoteMessage';
+
 const DashboardCartFooter: FC = () => {
   const { cartItems, clearCart, setShowCartModal } = useCart();
 
   const handleSend = () => {
     if (cartItems.length === 0) return;
 
-    const date = new Date().toLocaleString('en-US');
-
-    const lines: string[] = [
-      'Tire Quote Request',
-      `Date: ${date}`,
-      '',
-      'Selected tires:',
-      ...cartItems.map(item => {
-        const price = item.price > 0 ? ` — $${item.price.toFixed(2)}` : '';
-        const store = item.condition ? ` | ${item.condition}` : '';
-        const ref = item.code ? `Code: ${item.code}` : `ID: ${item.id}`;
-        return `• ${item.name} (${ref}) x${item.quantity}${price}${store}`;
-      }),
-      '',
-    ];
-
-    const url = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+    const text = quoteMessage(cartItems, new Date().toLocaleString('en-US'));
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
 
     clearCart();

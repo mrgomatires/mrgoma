@@ -16,6 +16,8 @@ import {
 import { useCart } from '@/app/context/CartContext';
 import { DocumentRecord } from '@/repositories/tiresRepository';
 
+import { rowPrice, stockPlace } from './stockPlace';
+
 declare module '@tanstack/react-table' {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface ColumnMeta<TData, TValue> {
@@ -39,23 +41,23 @@ function AddToCartButton({ row }: { row: DocumentRecord }) {
     const size = `${row.Height ?? ''}/${row.Width ?? ''}R${row.Size ?? ''}`;
     const name = [brand, model, size].filter(Boolean).join(' | ') || `Tire #${tireId}`;
 
+    // Price and place come from the row the seller is looking at; the request
+    // only adds the photos.
+    const item = {
+      id: tireId,
+      code: String(row.Code ?? ''),
+      name,
+      price: rowPrice(row),
+      brand,
+      condition: stockPlace(row),
+    };
+
     try {
       const res = await fetch(`/api/tire?productId=${encodeURIComponent(tireId)}`);
       const data = res.ok ? await res.json() : null;
-      const priceRaw = data?.price;
-      const price =
-        typeof priceRaw === 'string' ? parseFloat(priceRaw) || 0 : Number(priceRaw) || 0;
-      addToCart({
-        id: tireId,
-        code: String(row.Code ?? ''),
-        name,
-        price,
-        brand,
-        condition: row.VaultName ? `Store: ${row.VaultName}` : undefined,
-        images: data?.images,
-      });
+      addToCart({ ...item, images: data?.images });
     } catch {
-      addToCart({ id: tireId, code: String(row.Code ?? ''), name, price: 0, brand });
+      addToCart(item);
     } finally {
       setLoading(false);
     }

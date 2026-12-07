@@ -82,6 +82,17 @@ describe('CartModal', () => {
     expect(cart.value.removeFromCart).toHaveBeenCalledWith('1');
   });
 
+  it('says "No price" rather than $0.00 for a tire without a price (063)', () => {
+    cart.value.cartItems = [
+      { id: '526103', name: 'HANKOOK', price: 0, quantity: 1, condition: 'Store: Warehouse' },
+      { id: '1', name: 'MICHELIN', price: 215, quantity: 1 },
+    ];
+    render(<CartModal footer={null} />);
+    expect(screen.getByText('No price')).toBeInTheDocument();
+    expect(screen.getByText('$215.00')).toBeInTheDocument();
+    expect(screen.queryByText('$0.00')).toBeNull();
+  });
+
   it('shows the site placeholder, not "No image", for a tire without a photo', () => {
     cart.value.cartItems = [{ id: '7', name: 'Tire', price: 99, quantity: 1 }];
     const { container } = render(<CartModal />);
