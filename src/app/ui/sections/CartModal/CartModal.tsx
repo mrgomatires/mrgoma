@@ -77,7 +77,14 @@ const CartLine: FC<{
               {line.title}
             </IntentPrefetchLink>
           </h3>
-          <p className="shrink-0">${item.price.toFixed(2)}</p>
+          {/* A dashboard line can carry a tire with no price in the inventory (063). */}
+          <p className="shrink-0">
+            {item.price > 0 ? (
+              `$${item.price.toFixed(2)}`
+            ) : (
+              <span className="font-normal text-gray-500">No price</span>
+            )}
+          </p>
         </div>
         {meta.length > 0 && <p className="text-sm text-gray-500">{meta.join(' · ')}</p>}
         {/* What shoppers compare between tires, always visible (047). */}
