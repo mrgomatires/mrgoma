@@ -98,3 +98,16 @@ describe('legal policies — refund & warranty process', () => {
     expect(text).not.toMatch(/original service location/i);
   });
 });
+
+/** Supplied by the business (067); pinned word for word, like the one above. */
+describe('legal policies — shipping', () => {
+  it('states the shipping policy exactly as approved, inside the Terms', () => {
+    const { container } = render(<LegalPoliciesPage />);
+    const text = container.querySelector('#terms #shipping')?.textContent;
+
+    expect(text).toBe(
+      'Shipping Policy: Free shipping within the continental U.S. Orders placed before 4 PM ET ship the same day on scheduled shipping days. Orders placed on Sundays or holidays are processed the next business day.'
+    );
+    expect(container.querySelector('a[href="#shipping"]')).not.toBeNull();
+  });
+});

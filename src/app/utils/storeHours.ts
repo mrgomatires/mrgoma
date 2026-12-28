@@ -71,9 +71,22 @@ export function formatDays(days: string[]): string {
     : abbreviated.join(', ');
 }
 
-/** `"Mon–Sat: 8:00 AM – 6:00 PM | Sun: 10:00 AM – 4:00 PM"`. */
+/** The days no span covers, in order: the days the store is closed. */
+export function closedDays(hours: OpeningHours[]): DayName[] {
+  return DAY_ORDER.filter(day => !hours.some(span => span.days.includes(day)));
+}
+
+/**
+ * `"Mon–Fri: 8:00 AM – 6:00 PM | Sat: 8:00 AM – 5:00 PM | Sun: Closed"`.
+ *
+ * A closed day is said, not left out: three stores close on Sunday (067), and
+ * a missing day looks like a gap in the page.
+ */
 export function formatHours(hours: OpeningHours[]): string {
-  return hours.map(span => `${formatDays(span.days)}: ${formatSpan(span)}`).join(' | ');
+  const lines = hours.map(span => `${formatDays(span.days)}: ${formatSpan(span)}`);
+  const closed = closedDays(hours);
+  if (closed.length > 0) lines.push(`${formatDays(closed)}: Closed`);
+  return lines.join(' | ');
 }
 
 /**
@@ -87,5 +100,35 @@ export function weeklyHours(hours: OpeningHours[]): { day: DayName; time: string
   return DAY_ORDER.map(day => {
     const span = hours.find(h => h.days.includes(day));
     return { day, time: span ? formatSpan(span) : 'Closed' };
+  });
+}
+
+export interface ChainDay {
+  day: DayName;
+  /** What most stores do that day. */
+  time: string;
+  /** The stores that do something else, grouped by what they do. */
+  exceptions: { time: string; stores: string[] }[];
+}
+
+/**
+ * The week for the whole chain, for a page that speaks for all the stores: the
+ * hours most of them keep, and by name the ones that differ.
+ */
+export function chainWeeklyHours(stores: { name: string; hours: OpeningHours[] }[]): ChainDay[] {
+  const weeks = stores.map(store => ({ name: store.name, week: weeklyHours(store.hours) }));
+
+  return DAY_ORDER.map((day, i) => {
+    const byTime = new Map<string, string[]>();
+    for (const { name, week } of weeks) {
+      const { time } = week[i];
+      byTime.set(time, [...(byTime.get(time) ?? []), name]);
+    }
+    const [usual, ...rest] = [...byTime].sort((a, b) => b[1].length - a[1].length);
+    return {
+      day,
+      time: usual?.[0] ?? 'Closed',
+      exceptions: rest.map(([time, names]) => ({ time, stores: names })),
+    };
   });
 }

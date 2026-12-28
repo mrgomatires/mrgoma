@@ -1,4 +1,5 @@
 import { InfoCardData } from '@/app/ui/components/InfoCard/info-card';
+import { SHIPPING_POLICY } from '@/app/utils/brandClaims';
 
 export const infoCardsData: InfoCardData[] = [
   {
@@ -18,8 +19,7 @@ export const infoCardsData: InfoCardData[] = [
   {
     id: 'fast-shipping',
     title: 'Fast Shipping',
-    description:
-      'All our tires come with Free Shipping within Continental US. Place your order before 4:00 p.m. (ET) and get your item shipped the same day. We ship through Fedex and UPS.',
+    description: `${SHIPPING_POLICY} We ship through FedEx and UPS.`,
     iconType: 'shipping',
   },
   {

@@ -11,6 +11,7 @@ import {
   WARRANTY,
 } from '@/app/utils/brandClaims';
 import type { StoreCity } from '@/app/utils/storeCity';
+import { closedDays } from '@/app/utils/storeHours';
 import { brandName } from '@/app/utils/tireNaming';
 import { WHATSAPP_TEL } from '@/app/utils/whatsapp';
 
@@ -1223,7 +1224,15 @@ export function buildLocationsJsonLd(locations: LocationSchemaInput[]): Record<s
         : {}),
       ...(loc.hours?.length
         ? {
-            openingHoursSpecification: loc.hours.map(span => ({
+            openingHoursSpecification: [
+              ...loc.hours,
+              // Google's way to say "closed all day": 00:00 to 00:00.
+              ...closedDays(loc.hours).map(day => ({
+                days: [day],
+                opens: '00:00',
+                closes: '00:00',
+              })),
+            ].map(span => ({
               '@type': 'OpeningHoursSpecification',
               dayOfWeek: span.days,
               opens: span.opens,

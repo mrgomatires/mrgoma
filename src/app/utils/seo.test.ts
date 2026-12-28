@@ -544,7 +544,20 @@ describe('retyping the stores leaves their verified facts alone', () => {
         longitude: store.geo.longitude,
       });
       expect(node.hasMap).toBe(store.mapLink);
-      expect(node.openingHoursSpecification).toHaveLength(store.hours.length);
+      const spans = node.openingHoursSpecification as {
+        dayOfWeek: string[];
+        opens: string;
+        closes: string;
+      }[];
+      expect(spans).toEqual(
+        expect.arrayContaining(
+          store.hours.map(({ days, opens, closes }) =>
+            expect.objectContaining({ dayOfWeek: days, opens, closes })
+          )
+        )
+      );
+      // Every day is stated once; a closed one is 00:00 to 00:00 (067).
+      expect(spans.flatMap(span => span.dayOfWeek)).toHaveLength(7);
       expect(node.areaServed).toBeTruthy();
       expect(String(JSON.stringify(node.address))).toContain(store.address.split(',')[0]);
     }
@@ -673,6 +686,24 @@ describe('buildLocationsJsonLd', () => {
       expect(node.priceRange).toBeTruthy();
       expect(node.telephone).toBeTruthy();
     }
+  });
+
+  it('tells Google which stores close on Sunday (067)', () => {
+    const closedOnSunday = buildLocationsJsonLd(locationsConfig)
+      .filter(node =>
+        (
+          node.openingHoursSpecification as { dayOfWeek: string[]; opens: string; closes: string }[]
+        ).some(
+          span =>
+            span.dayOfWeek.includes('Sunday') && span.opens === '00:00' && span.closes === '00:00'
+        )
+      )
+      .map(node => node.name);
+    expect(closedOnSunday).toEqual([
+      'MrGoma Tires — Miami Airport',
+      'MrGoma Tires — Hialeah',
+      'MrGoma Tires — East Orlando',
+    ]);
   });
 
   it('links every store back to the organization entity', () => {

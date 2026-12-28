@@ -1,8 +1,8 @@
 'use client';
 
-import { DEFAULT_HOURS, locationsConfig } from '@/app/(shop)/locations/locationsConfig';
+import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
 import { WhatsAppIcon } from '@/app/ui/icons/WhatsAppIcon';
-import { weeklyHours } from '@/app/utils/storeHours';
+import { chainWeeklyHours } from '@/app/utils/storeHours';
 import { WHATSAPP_DISPLAY, whatsAppLink } from '@/app/utils/whatsapp';
 
 // Derived from the single source of truth (locationsConfig).
@@ -16,19 +16,18 @@ const locations = locationsConfig.map((l, i) => ({
   area: l.serving.replace(/•/g, '·'),
 }));
 
-// This page speaks for the chain rather than for one shop, so it renders the
-// shared default. A store that ever departs from it would make that a lie —
-// `storeHours.guard.test.ts` fails the build on the day one does, rather than
-// letting this page quietly misinform.
-const hours = weeklyHours(DEFAULT_HOURS);
+// This page speaks for the chain rather than for one shop: it shows the hours
+// most stores keep and names the ones that differ (Sundays, since 067).
+const hours = chainWeeklyHours(locationsConfig);
+const storeList = new Intl.ListFormat('en-US', { type: 'conjunction' });
 
 /**
  * When somebody is there to answer WhatsApp — **not** the stores' opening
  * hours, which is why it is written here rather than derived from them.
  *
- * The two look alike and already disagree: the shops open on Sunday 10–4 and
+ * The two look alike and already disagree: some shops open on Sunday and
  * this does not. So the resemblance is a coincidence, and anyone tempted to
- * "fix" the mismatch by pointing this at `DEFAULT_HOURS` would be promising a
+ * "fix" the mismatch by pointing this at the store hours would be promising a
  * Sunday reply that nobody is there to send.
  */
 const WHATSAPP_AVAILABILITY = 'Mon–Sat 8am–6pm';
@@ -267,17 +266,24 @@ export default function Contact() {
               {hours.map(row => {
                 const isSunday = row.day === 'Sunday';
                 return (
-                  <li key={row.day} className="flex items-center justify-between py-3.5 gap-4">
-                    <span
-                      className={`text-sm font-medium ${isSunday ? 'text-gray-400' : 'text-white'}`}
-                    >
-                      {row.day}
-                    </span>
-                    <span
-                      className={`text-sm tabular-nums ${isSunday ? 'text-gray-400' : 'text-gray-300'}`}
-                    >
-                      {row.time}
-                    </span>
+                  <li key={row.day} className="py-3.5">
+                    <div className="flex items-center justify-between gap-4">
+                      <span
+                        className={`text-sm font-medium ${isSunday ? 'text-gray-400' : 'text-white'}`}
+                      >
+                        {row.day}
+                      </span>
+                      <span
+                        className={`text-sm tabular-nums ${isSunday ? 'text-gray-400' : 'text-gray-300'}`}
+                      >
+                        {row.time}
+                      </span>
+                    </div>
+                    {row.exceptions.map(({ time, stores }) => (
+                      <p key={time} className="mt-1.5 text-sm text-white">
+                        {time}: {storeList.format(stores)}
+                      </p>
+                    ))}
                   </li>
                 );
               })}

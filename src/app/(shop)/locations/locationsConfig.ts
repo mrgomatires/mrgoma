@@ -6,18 +6,26 @@ export interface OpeningHours {
   closes: string;
 }
 
-/**
- * Store hours. Confirmed uniform across all seven stores (2026-07-31), but
- * modelled per store so a future divergence is an edit, not a refactor.
- */
-export const DEFAULT_HOURS: OpeningHours[] = [
+const MONDAY_TO_SATURDAY: OpeningHours[] = [
   {
-    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '08:00',
     closes: '18:00',
   },
-  { days: ['Sunday'], opens: '10:00', closes: '16:00' },
+  { days: ['Saturday'], opens: '08:00', closes: '17:00' },
 ];
+
+/**
+ * Store hours, given by the business and checked by them against Google Maps
+ * (2026-12-26). They match on every day but Sunday, when three stores close.
+ */
+export const DEFAULT_HOURS: OpeningHours[] = [
+  ...MONDAY_TO_SATURDAY,
+  { days: ['Sunday'], opens: '09:00', closes: '16:00' },
+];
+
+/** Miami Airport, Hialeah and East Orlando. A day with no span is a closed day. */
+export const CLOSED_SUNDAY_HOURS: OpeningHours[] = MONDAY_TO_SATURDAY;
 
 export interface LocationConfig {
   slug: string;
@@ -52,7 +60,7 @@ export interface LocationConfig {
    * profile rather than against a copied URL.
    */
   geo: { latitude: number; longitude: number };
-  /** Opening hours for this store. Defaults to {@link DEFAULT_HOURS}. */
+  /** {@link DEFAULT_HOURS}, or {@link CLOSED_SUNDAY_HOURS} for the stores that close. */
   hours: OpeningHours[];
   /** Background image for the home slider card and the location hero. */
   image: string;
@@ -107,7 +115,7 @@ export const locationsConfig: LocationConfig[] = [
     cid: '2096624248671681511',
     mapLink: 'https://maps.google.com/?cid=2096624248671681511',
     geo: { latitude: 25.8060487, longitude: -80.2398748 },
-    hours: DEFAULT_HOURS,
+    hours: CLOSED_SUNDAY_HOURS,
     image: '/assets/images/Locations/3251.webp',
     serving: 'Allapattah • Midtown • Near Miami Int’l Airport',
     neighborhoods: ['Allapattah', 'Midtown Miami', 'Wynwood', 'Near Miami International Airport'],
@@ -166,7 +174,7 @@ export const locationsConfig: LocationConfig[] = [
     cid: '10647748756063834745',
     mapLink: 'https://maps.google.com/?cid=10647748756063834745',
     geo: { latitude: 25.8598175, longitude: -80.2616707 },
-    hours: DEFAULT_HOURS,
+    hours: CLOSED_SUNDAY_HOURS,
     image: '/assets/images/Locations/4040.webp',
     serving: 'Hialeah • Miami Springs • East Hialeah',
     neighborhoods: ['Hialeah', 'Miami Springs', 'East Hialeah', 'Medley'],
@@ -202,7 +210,7 @@ export const locationsConfig: LocationConfig[] = [
     cid: '7657616713785074051',
     mapLink: 'https://maps.google.com/?cid=7657616713785074051',
     geo: { latitude: 28.5519878, longitude: -81.3103062 },
-    hours: DEFAULT_HOURS,
+    hours: CLOSED_SUNDAY_HOURS,
     image: '/assets/images/Locations/575.jpg',
     // Executive, not International. See the `description` below — the same
     // mistake lived in three fields and this one renders on the home page.

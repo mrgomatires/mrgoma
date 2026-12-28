@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { Metadata } from 'next';
 
+import { SHIPPING_POLICY } from '@/app/utils/brandClaims';
 import { legalPoliciesMetadata } from '@/app/utils/seo';
 
 export const metadata: Metadata = legalPoliciesMetadata();
@@ -13,7 +14,7 @@ export default function LegalPoliciesPage() {
         <h1 className="text-3xl sm:text-4xl font-bold text-[#9dfb40]">
           Website Legal Policies – MrGoma Tires
         </h1>
-        <p className="mt-2 text-sm text-gray-400">Last updated: Dec 12, 2026</p>
+        <p className="mt-2 text-sm text-gray-400">Last updated: Dec 28, 2026</p>
         <nav aria-label="On this page" className="mt-4">
           <ul className="flex flex-wrap gap-3 text-sm">
             <li>
@@ -22,6 +23,14 @@ export default function LegalPoliciesPage() {
                 className="text-[#9dfb40] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9dfb40] rounded px-1"
               >
                 Terms
+              </a>
+            </li>
+            <li>
+              <a
+                href="#shipping"
+                className="text-[#9dfb40] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9dfb40] rounded px-1"
+              >
+                Shipping
               </a>
             </li>
             <li>
@@ -107,6 +116,9 @@ export default function LegalPoliciesPage() {
                 pricing accuracy, and shipping limitations. We ship within the U.S. only. Risk of
                 loss passes to the customer once the carrier takes possession. MrGoma Tires is not
                 responsible for improper installation outside our facilities.
+              </li>
+              <li id="shipping" className="scroll-mt-28">
+                <strong>Shipping Policy:</strong> {SHIPPING_POLICY}
               </li>
             </ol>
             <p className="mt-6">

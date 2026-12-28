@@ -1,5 +1,5 @@
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
-import { formatHours } from '@/app/utils/storeHours';
+import { formatHours, weeklyHours } from '@/app/utils/storeHours';
 
 /**
  * The store directory the public assistant reads from, derived from
@@ -38,4 +38,29 @@ export function buildStoreDirectory(): string {
       ].join('\n')
     )
     .join('\n\n');
+}
+
+/**
+ * The hours of all the stores at once, one line per set of hours.
+ *
+ * The directory above already has them store by store, but asked "what are your
+ * hours?" the model had to group seven entries itself, and in testing it left a
+ * closed store out (067). Here the grouping is done for it.
+ */
+export function buildHoursSummary(): string {
+  const byHours = new Map<string, string[]>();
+  for (const { name, hours } of locationsConfig) {
+    const text = formatHours(hours);
+    byHours.set(text, [...(byHours.get(text) ?? []), name]);
+  }
+  const groups = [...byHours].map(([text, names]) => `- ${names.join(', ')}: ${text}`);
+
+  const closedOnSunday = locationsConfig
+    .filter(({ hours }) => weeklyHours(hours).some(d => d.day === 'Sunday' && d.time === 'Closed'))
+    .map(({ name }) => name);
+
+  return [
+    ...groups,
+    `CLOSED on Sunday (${closedOnSunday.length} stores): ${closedOnSunday.join(', ')}`,
+  ].join('\n');
 }
