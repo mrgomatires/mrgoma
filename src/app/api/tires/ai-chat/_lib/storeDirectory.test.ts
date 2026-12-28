@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
 
-import { buildHoursSummary, buildStoreDirectory } from './storeDirectory';
+import { buildClosureNotice, buildHoursSummary, buildStoreDirectory } from './storeDirectory';
 
 /**
  * The assistant speaks to customers about where to drive and which number to
@@ -71,5 +71,25 @@ describe('buildHoursSummary (067)', () => {
     for (const store of locationsConfig) {
       expect(groups.filter(line => line.includes(store.name))).toHaveLength(1);
     }
+  });
+});
+
+describe('buildClosureNotice (068)', () => {
+  it('writes out every day, so the model never works out a weekday', () => {
+    expect(buildClosureNotice(new Date('2026-12-28T15:00:00Z'))).toContain(
+      [
+        '- Monday, December 28 (today): stores open, usual hours',
+        '- Tuesday, December 29: stores open, usual hours',
+        '- Wednesday, December 30: stores open, usual hours',
+        "- Thursday, December 31: ALL 7 STORES CLOSED (New Year's Eve)",
+        "- Friday, January 1: ALL 7 STORES CLOSED (New Year's Day)",
+        '- Saturday, January 2: stores open, usual hours',
+        '- Sunday, January 3: stores open, usual hours',
+      ].join('\n')
+    );
+  });
+
+  it('adds nothing once the holidays have passed', () => {
+    expect(buildClosureNotice(new Date('2027-01-05T15:00:00Z'))).toBe('');
   });
 });

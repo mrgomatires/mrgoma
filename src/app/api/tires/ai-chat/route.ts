@@ -21,6 +21,7 @@ import { getCachedBrands, parseBrands, unknownBrands } from '@/app/api/_lib/bran
 import { withLogging } from '@/app/api/_lib/withLogging';
 import { toCatalogFilters } from '@/app/api/tires/ai-chat/_lib/catalogFilters';
 import {
+  buildClosureNotice,
   buildHoursSummary,
   buildStoreDirectory,
 } from '@/app/api/tires/ai-chat/_lib/storeDirectory';
@@ -182,8 +183,10 @@ customer's language. Never add a number, date or promise that is not here.
   By FedEx or UPS. We do not ship to Alaska, Hawaii or Puerto Rico. Delivery
   time depends on the carrier and the destination: never
   promise a number of days. Never say "same day" without the Sunday and holiday
-  rule. For an order placed on a Sunday or holiday, say it is processed the next
-  business day (Monday, for a normal Sunday) and stop there: no steps, no dates.
+  rule. For an order placed on a Sunday, say it is processed the next business day
+  and stop there: no steps, no dates. For one placed on a holiday, answer exactly
+  "Orders placed on holidays are processed the next business day." (in the
+  customer's language) and never say which day that is: you do NOT know it.
   Full policy: [Shipping Policy](/legal-policies#shipping)
 - Warranty: every used tire has a 30-day warranty against defects. Normal wear,
   punctures, road hazards, impact damage and misuse are not covered. For a
@@ -463,7 +466,7 @@ export const POST = withLogging('tires.aiChat.POST', async (req: NextRequest) =>
     const response = await client.messages.create({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 1024,
-      system: SYSTEM_PROMPT,
+      system: SYSTEM_PROMPT + buildClosureNotice(new Date()),
       tools: [APPLY_FILTERS_TOOL, FIND_SETS_TOOL],
       messages: messages,
     });

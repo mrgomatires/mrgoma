@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { LocationConfig } from '@/app/(shop)/locations/locationsConfig';
+import { type HolidayClosure, LocationConfig } from '@/app/(shop)/locations/locationsConfig';
 import GoogleRating from '@/app/ui/components/GoogleRating/GoogleRating';
+import HolidayNotice from '@/app/ui/components/HolidayNotice/HolidayNotice';
 import { formatHours } from '@/app/utils/storeHours';
 import { whatsAppLink } from '@/app/utils/whatsapp';
 
@@ -68,9 +69,10 @@ function WhatsAppIcon() {
 
 interface Props {
   location: LocationConfig;
+  closures?: HolidayClosure[];
 }
 
-export default function LocationDetail({ location }: Props) {
+export default function LocationDetail({ location, closures = [] }: Props) {
   const heroImage = location.image;
 
   return (
@@ -181,6 +183,7 @@ export default function LocationDetail({ location }: Props) {
             {/* NAP */}
             <section>
               <h2 className="text-2xl font-black tracking-tight mb-6">Store Info</h2>
+              <HolidayNotice closures={closures} subject="this store" className="mb-6" />
               <div className="border border-white/8 rounded-2xl overflow-hidden divide-y divide-white/8">
                 <div className="flex items-start gap-4 p-5">
                   <MapIcon />

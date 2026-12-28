@@ -1,5 +1,11 @@
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
-import { formatHours, weeklyHours } from '@/app/utils/storeHours';
+import {
+  formatClosureDate,
+  formatHours,
+  storeToday,
+  upcomingClosures,
+  weeklyHours,
+} from '@/app/utils/storeHours';
 
 /**
  * The store directory the public assistant reads from, derived from
@@ -63,4 +69,46 @@ export function buildHoursSummary(): string {
     ...groups,
     `CLOSED on Sunday (${closedOnSunday.length} stores): ${closedOnSunday.join(', ')}`,
   ].join('\n');
+}
+
+const nextDay = (date: string) =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * Today's date and the holiday closures ahead, added to the prompt on every
+ * request: a server instance can live for days, so it cannot be fixed at load.
+ * Empty when no closure is ahead.
+ *
+ * The days are written out one by one because, given only the closed dates, the
+ * model got weekdays wrong in testing ("Saturday, December 31").
+ */
+export function buildClosureNotice(now: Date): string {
+  const closures = upcomingClosures(now);
+  if (closures.length === 0) return '';
+
+  const closed = new Map(closures.map(({ date, name }) => [date, name]));
+  const today = storeToday(now);
+  // Through the second day after the last closure, two weeks at most.
+  const last = nextDay(nextDay(closures[closures.length - 1].date));
+  const days: string[] = [];
+  for (let date = today; date <= last && days.length < 14; date = nextDay(date)) {
+    const name = closed.get(date);
+    const status = name
+      ? `ALL ${locationsConfig.length} STORES CLOSED (${name})`
+      : 'stores open, usual hours';
+    days.push(`- ${formatClosureDate(date)}${date === today ? ' (today)' : ''}: ${status}`);
+  }
+
+  return `
+
+## HOLIDAY CLOSURES
+${days.join('\n')}
+This overrides the weekly hours and the HOLIDAYS answer above. When asked about
+hours or a visit on these days, say which days are closed. Copy each weekday and
+date from this list, never work one out, and do not list the other days unless
+asked.
+ONLINE ORDERS placed on a closed day: "processed the next business day". Which
+day that is has NOT been confirmed. WRONG: "the next business day (Saturday,
+January 2)". RIGHT: "the next business day". The list above is for store visits
+only.`;
 }

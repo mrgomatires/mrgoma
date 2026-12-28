@@ -403,6 +403,9 @@ To be resumed after the two tracks above; no fixed order yet.
   hours for the seven stores, three of them closed on Sunday, and the Sunday and
   holiday rule wherever the site promises same-day shipping.
   _PR #229, deployed and checked 2026-12-28._
+- 🟡 **Holiday closures (`068-holiday-closures`).** Contact Us, the store pages and
+  the assistant say the stores close on December 31 and January 1; the notice
+  goes away by itself. _Awaiting the owner's check._
 - ⬜ **Document Stakeholders/Requirements** if formal sources appear.
 
 ## Recently delivered (context)

@@ -706,6 +706,22 @@ describe('buildLocationsJsonLd', () => {
     ]);
   });
 
+  it('marks holiday closures up only when there are any (068)', () => {
+    const [plain] = buildLocationsJsonLd([locationsConfig[0]]);
+    expect(plain.specialOpeningHoursSpecification).toBeUndefined();
+
+    const [closed] = buildLocationsJsonLd([locationsConfig[0]], [{ date: '2026-12-31' }]);
+    expect(closed.specialOpeningHoursSpecification).toEqual([
+      {
+        '@type': 'OpeningHoursSpecification',
+        validFrom: '2026-12-31',
+        validThrough: '2026-12-31',
+        opens: '00:00',
+        closes: '00:00',
+      },
+    ]);
+  });
+
   it('links every store back to the organization entity', () => {
     for (const node of buildLocationsJsonLd(locationsConfig)) {
       expect((node.parentOrganization as Record<string, unknown>)['@id']).toBe(
