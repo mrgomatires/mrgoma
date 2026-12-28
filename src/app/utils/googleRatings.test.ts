@@ -22,8 +22,8 @@ describe('googleRatings (053)', () => {
   it('combines the seven stores, weighted by reviews (AC1)', () => {
     const c = combinedRating();
     expect(ratingValue(c)).toBe('4.7');
-    expect(reviewCount(c)).toBe('5,952');
-    expect(c.readOn).toBe('2026-11-18');
+    expect(reviewCount(c)).toBe('6,055');
+    expect(c.readOn).toBe('2026-12-28');
   });
 
   it('moves when one store changes, with no other edit (AC1)', () => {
@@ -31,7 +31,7 @@ describe('googleRatings (053)', () => {
       l.slug === 'east-orlando' ? { ...l, google: { ...l.google, rating: 1, reviews: 5000 } } : l
     );
     const c = combinedRating(stores);
-    expect(c.reviews).toBe(5952 - 69 + 5000);
+    expect(c.reviews).toBe(6055 - 71 + 5000);
     expect(c.rating).toBeLessThan(4);
   });
 
@@ -41,7 +41,7 @@ describe('googleRatings (053)', () => {
   });
 
   it("reads a store's own figure", () => {
-    expect(storeRating('cutler-bay')).toEqual({ rating: 4.8, reviews: 2083, readOn: '2026-11-18' });
+    expect(storeRating('cutler-bay')).toEqual({ rating: 4.8, reviews: 2096, readOn: '2026-12-28' });
     expect(storeRating('nowhere')).toBeUndefined();
   });
 
