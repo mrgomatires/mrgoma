@@ -123,3 +123,20 @@ describe('claim wording', () => {
     HOME_TRUST_CLAIMS.forEach(claim => expect(claim.length).toBeLessThanOrEqual(40));
   });
 });
+
+/**
+ * Orders placed on a Sunday leave on Monday (067). Six places used to promise
+ * "same day" on their own; a new one must take the wording from this module.
+ */
+describe('the shipping cutoff is stated once', () => {
+  const CUTOFF = /before 4(:00)? ?p\.?m/i;
+
+  it('is not retyped anywhere else', () => {
+    const offenders = sourceFiles(SRC)
+      .filter(file => !/\.test\.tsx?$/.test(file))
+      .filter(file => CUTOFF.test(readFileSync(file, 'utf8')))
+      // The four-line pill under each tire: too short for the full wording.
+      .filter(file => !file.endsWith('detail/data/benefits.tsx'));
+    expect(offenders).toEqual([]);
+  });
+});

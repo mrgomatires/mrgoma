@@ -45,7 +45,7 @@ export const benefits = [
      * checkout refuses Alaska, Hawaii and Puerto Rico outright — so a buyer in
      * Hawaii read an invitation here and hit a wall at payment.
      */
-    description: `${SHIPPING} to the continental US, same-day before 4 p.m., insurance included.`,
+    description: `${SHIPPING} to the continental US, same-day before 4 PM ET on shipping days, insurance included.`,
   },
   {
     id: 4,

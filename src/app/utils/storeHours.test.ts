@@ -1,8 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_HOURS, locationsConfig } from '@/app/(shop)/locations/locationsConfig';
+import {
+  CLOSED_SUNDAY_HOURS,
+  DEFAULT_HOURS,
+  locationsConfig,
+} from '@/app/(shop)/locations/locationsConfig';
 
-import { formatDays, formatHours, formatSpan, formatTime, weeklyHours } from './storeHours';
+import {
+  chainWeeklyHours,
+  closedDays,
+  formatDays,
+  formatHours,
+  formatSpan,
+  formatTime,
+  weeklyHours,
+} from './storeHours';
 
 describe('formatTime', () => {
   it('renders the config 24h values as customers read them', () => {
@@ -41,7 +53,16 @@ describe('formatDays', () => {
 
 describe('formatHours', () => {
   it('joins the spans the way the store card reads them', () => {
-    expect(formatHours(DEFAULT_HOURS)).toBe('Mon–Sat: 8:00 AM – 6:00 PM | Sun: 10:00 AM – 4:00 PM');
+    expect(formatHours(DEFAULT_HOURS)).toBe(
+      'Mon–Fri: 8:00 AM – 6:00 PM | Sat: 8:00 AM – 5:00 PM | Sun: 9:00 AM – 4:00 PM'
+    );
+  });
+
+  it('says a closed day instead of leaving it out (067)', () => {
+    expect(closedDays(CLOSED_SUNDAY_HOURS)).toEqual(['Sunday']);
+    expect(formatHours(CLOSED_SUNDAY_HOURS)).toBe(
+      'Mon–Fri: 8:00 AM – 6:00 PM | Sat: 8:00 AM – 5:00 PM | Sun: Closed'
+    );
   });
 
   it('uses one spacing for a span everywhere it appears', () => {
@@ -85,14 +106,35 @@ describe('weeklyHours', () => {
   });
 });
 
-describe('the contact page assumption', () => {
-  it('holds only while every store keeps the shared hours', () => {
-    // /contact speaks for the chain and renders DEFAULT_HOURS. The config
-    // models hours per store so one may diverge — on the day one does, this
-    // fails, and whoever made the change has to decide what that page should
-    // say instead of silently misinforming a customer.
-    for (const store of locationsConfig) {
-      expect(store.hours, `${store.name} no longer uses the shared hours`).toEqual(DEFAULT_HOURS);
-    }
+describe('chainWeeklyHours', () => {
+  it('names the stores that differ, and only on the day they differ', () => {
+    const week = chainWeeklyHours(locationsConfig);
+    expect(week.slice(0, 6).flatMap(d => d.exceptions)).toEqual([]);
+    expect(week[6]).toEqual({
+      day: 'Sunday',
+      time: '9:00 AM – 4:00 PM',
+      exceptions: [{ time: 'Closed', stores: ['Miami Airport', 'Hialeah', 'East Orlando'] }],
+    });
+  });
+});
+
+/**
+ * Every store's week as the business gave it (067). A wrong hour sends someone
+ * to a locked door, so a change here has to be deliberate.
+ */
+describe('the hours of each store', () => {
+  const OPEN = 'Mon–Fri: 8:00 AM – 6:00 PM | Sat: 8:00 AM – 5:00 PM | Sun: 9:00 AM – 4:00 PM';
+  const CLOSED = 'Mon–Fri: 8:00 AM – 6:00 PM | Sat: 8:00 AM – 5:00 PM | Sun: Closed';
+
+  it('match the list from the business', () => {
+    expect(Object.fromEntries(locationsConfig.map(l => [l.slug, formatHours(l.hours)]))).toEqual({
+      'cutler-bay': OPEN,
+      'miami-airport': CLOSED,
+      'miami-gardens': OPEN,
+      'coral-gables': OPEN,
+      hialeah: CLOSED,
+      'orlando-west-colonial': OPEN,
+      'east-orlando': CLOSED,
+    });
   });
 });

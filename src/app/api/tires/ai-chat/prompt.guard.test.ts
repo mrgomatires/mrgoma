@@ -143,3 +143,16 @@ describe('questions about how we work are answered, not searched (065)', () => {
     expect(campaign).toMatch(/ONLY about those campaign tires/);
   });
 });
+
+describe('the assistant knows the hours and the Sunday shipping rule (067)', () => {
+  it('takes the shipping text from the approved policy', () => {
+    expect(PROMPT).toContain('- Shipping: ${SHIPPING_POLICY}');
+    expect(PROMPT).toMatch(/Never say "same day" without the Sunday and holiday/);
+  });
+
+  it('answers hours from the ready-made summary instead of asking for the store first', () => {
+    expect(PROMPT).toContain('${buildHoursSummary()}');
+    expect(PROMPT).toMatch(/HOURS – GENERAL[^:]*: give them\s+from STORE HOURS/);
+    expect(PROMPT).not.toContain('Hours depend on the location');
+  });
+});

@@ -10,6 +10,7 @@ import {
   INVENTORY_NETWORK,
   INVENTORY_NETWORK_FIGURE,
   INVENTORY_NETWORK_LABEL,
+  SHIPPING_SCHEDULE,
 } from '@/app/utils/brandClaims';
 
 const stats = [
@@ -35,7 +36,7 @@ const pillars = [
   {
     number: '03',
     title: 'Free Shipping',
-    body: 'All orders ship free across the continental US via FedEx and UPS. Order before 4 PM ET and your tires go out the same day.',
+    body: `All orders ship free across the continental US via FedEx and UPS. ${SHIPPING_SCHEDULE}`,
   },
   {
     number: '04',

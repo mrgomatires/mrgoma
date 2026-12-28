@@ -215,10 +215,8 @@ export default function LocationDetail({ location }: Props) {
                 <div className="p-5">
                   <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">Hours</p>
                   <p className="text-gray-400 text-sm">
-                    {/* This store's own hours, not the chain's. They are uniform
-                      today, but the config models them per store precisely so a
-                      divergence is an edit rather than a refactor — and that
-                      promise only holds if this page reads them. */}
+                    {/* This store's own hours, not the chain's: three stores
+                      close on Sunday. */}
                     {formatHours(location.hours)
                       .split(' | ')
                       .map((line, i) => (

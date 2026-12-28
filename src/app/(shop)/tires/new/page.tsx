@@ -8,7 +8,7 @@ import { BrowseFilters } from '@/app/(shop)/tires/container/BrowseFilters/Browse
 import { TireGrid } from '@/app/(shop)/tires/container/TireGrid/TireGrid';
 import { TiresData } from '@/app/interfaces/tires';
 import JsonLd from '@/app/ui/components/JsonLd/JsonLd';
-import { onlineInventoryLabel } from '@/app/utils/brandClaims';
+import { onlineInventoryLabel, SHIPPING_SCHEDULE } from '@/app/utils/brandClaims';
 import { LISTS } from '@/app/utils/ecommerce';
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, newTiresMetadata } from '@/app/utils/seo';
 import { transformTireData } from '@/app/utils/transformTireData';
@@ -30,7 +30,7 @@ const advantages = [
   },
   {
     title: 'Free Shipping',
-    body: 'All orders ship free to the continental US via FedEx and UPS. Order before 4 PM ET and your tires go out the same day.',
+    body: `All orders ship free to the continental US via FedEx and UPS. ${SHIPPING_SCHEDULE}`,
   },
   {
     title: '7 Install Locations',

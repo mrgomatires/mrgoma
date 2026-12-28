@@ -51,6 +51,16 @@ export function onlineInventoryLabel(count: number): string {
 /** Shipping promise. Unconditional — confirmed with the owner (2026-07-31). */
 export const SHIPPING = 'Free shipping nationwide';
 
+/**
+ * When an order goes out (067). Worded by the business: web orders placed on a
+ * Sunday leave on Monday, so "same day" never appears without this limit.
+ */
+export const SHIPPING_SCHEDULE =
+  'Orders placed before 4 PM ET ship the same day on scheduled shipping days. Orders placed on Sundays or holidays are processed the next business day.';
+
+/** The shipping policy, exactly as approved for the Terms & Conditions. */
+export const SHIPPING_POLICY = `Free shipping within the continental U.S. ${SHIPPING_SCHEDULE}`;
+
 export const LOCATIONS_COUNT = 7;
 
 /** Locations claim, short form for strips. */

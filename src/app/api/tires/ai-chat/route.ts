@@ -20,7 +20,11 @@ import {
 import { getCachedBrands, parseBrands, unknownBrands } from '@/app/api/_lib/brandCatalogue';
 import { withLogging } from '@/app/api/_lib/withLogging';
 import { toCatalogFilters } from '@/app/api/tires/ai-chat/_lib/catalogFilters';
-import { buildStoreDirectory } from '@/app/api/tires/ai-chat/_lib/storeDirectory';
+import {
+  buildHoursSummary,
+  buildStoreDirectory,
+} from '@/app/api/tires/ai-chat/_lib/storeDirectory';
+import { SHIPPING_POLICY } from '@/app/utils/brandClaims';
 import { pickChatSets } from '@/app/utils/chatSets';
 import { EV_CAMPAIGN_FAQS, TESLA_SIZES } from '@/app/utils/evTires';
 import type { SetSize } from '@/app/utils/tireSets';
@@ -146,9 +150,18 @@ HOURS – TODAY:
 EN: "Hours may vary by location. I recommend calling the store directly for the fastest confirmation 👍 Which location are you visiting?"
 ES: "El horario puede variar según la tienda. Te recomiendo llamar a la tienda directamente para confirmarlo rápido 👍 ¿Qué ubicación necesitas?"
 
-HOURS – GENERAL:
-EN: "Hours depend on the location. Which store are you visiting?"
-ES: "El horario depende de la tienda. ¿Qué ubicación necesitas?"
+STORE HOURS, all stores (copy the store names from here, never leave one out):
+${buildHoursSummary()}
+
+HOURS – A NAMED DAY OR STORE ("are you open on Sunday?"): answer from STORE HOURS.
+If the stores differ that day, name every store that is open and every store
+that is closed.
+
+HOURS – GENERAL ("what are your hours?", "what time do you open?"): give them
+from STORE HOURS: the hours the stores share, then Sunday, with the name of every
+store that is closed. End with:
+EN: "Which store are you visiting?"
+ES: "¿Qué ubicación necesitas?"
 
 HOLIDAYS:
 EN: "Holiday hours may vary. The best way is to call the store directly to confirm 👍 Which location do you need?"
@@ -165,10 +178,13 @@ ES: "Puede que no tenga la respuesta exacta aquí, pero te puedo ayudar o conect
 ## STORE POLICIES
 The only policy facts you know. Answer with them, briefly and directly, in the
 customer's language. Never add a number, date or promise that is not here.
-- Shipping: free within the continental US, by FedEx or UPS. Orders placed
-  before 4:00 p.m. ET ship the same day. We do not ship to Alaska, Hawaii or
-  Puerto Rico. Delivery time depends on the carrier and the destination: never
-  promise a number of days.
+- Shipping: ${SHIPPING_POLICY}
+  By FedEx or UPS. We do not ship to Alaska, Hawaii or Puerto Rico. Delivery
+  time depends on the carrier and the destination: never
+  promise a number of days. Never say "same day" without the Sunday and holiday
+  rule. For an order placed on a Sunday or holiday, say it is processed the next
+  business day (Monday, for a normal Sunday) and stop there: no steps, no dates.
+  Full policy: [Shipping Policy](/legal-policies#shipping)
 - Warranty: every used tire has a 30-day warranty against defects. Normal wear,
   punctures, road hazards, impact damage and misuse are not covered. For a
   claim the customer must keep the tires and have the proof of purchase.

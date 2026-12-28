@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
 
-import { buildStoreDirectory } from './storeDirectory';
+import { buildHoursSummary, buildStoreDirectory } from './storeDirectory';
 
 /**
  * The assistant speaks to customers about where to drive and which number to
@@ -56,5 +56,20 @@ describe('buildStoreDirectory', () => {
       expect(store.hours.length).toBeGreaterThan(0);
     }
     expect(directory.match(/^Hours: .+$/gm)).toHaveLength(locationsConfig.length);
+  });
+});
+
+describe('buildHoursSummary (067)', () => {
+  const summary = buildHoursSummary();
+
+  it('lists every store that closes on Sunday, so the model does not have to', () => {
+    expect(summary).toContain('CLOSED on Sunday (3 stores): Miami Airport, Hialeah, East Orlando');
+  });
+
+  it('gives every store its hours once', () => {
+    const groups = summary.split('\n').filter(line => line.startsWith('- '));
+    for (const store of locationsConfig) {
+      expect(groups.filter(line => line.includes(store.name))).toHaveLength(1);
+    }
   });
 });
