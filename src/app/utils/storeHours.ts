@@ -1,4 +1,8 @@
-import type { OpeningHours } from '@/app/(shop)/locations/locationsConfig';
+import {
+  HOLIDAY_CLOSURES,
+  type HolidayClosure,
+  type OpeningHours,
+} from '@/app/(shop)/locations/locationsConfig';
 
 /**
  * The one place opening hours are turned into words.
@@ -130,5 +134,29 @@ export function chainWeeklyHours(stores: { name: string; hours: OpeningHours[] }
       time: usual?.[0] ?? 'Closed',
       exceptions: rest.map(([time, names]) => ({ time, stores: names })),
     };
+  });
+}
+
+/** Today as `YYYY-MM-DD` where the stores are, whatever the server's clock says. */
+export function storeToday(now: Date): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now);
+}
+
+/** The holiday closures still ahead, today included (068). */
+export function upcomingClosures(
+  now: Date,
+  closures: HolidayClosure[] = HOLIDAY_CLOSURES
+): HolidayClosure[] {
+  const today = storeToday(now);
+  return closures.filter(({ date }) => date >= today);
+}
+
+/** `"2026-12-31"` → `"Thursday, December 31"`. In UTC, so the day never shifts. */
+export function formatClosureDate(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
   });
 }

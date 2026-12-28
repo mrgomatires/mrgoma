@@ -9,10 +9,12 @@ import {
 import {
   chainWeeklyHours,
   closedDays,
+  formatClosureDate,
   formatDays,
   formatHours,
   formatSpan,
   formatTime,
+  upcomingClosures,
   weeklyHours,
 } from './storeHours';
 
@@ -136,5 +138,30 @@ describe('the hours of each store', () => {
       'orlando-west-colonial': OPEN,
       'east-orlando': CLOSED,
     });
+  });
+});
+
+describe('holiday closures (068)', () => {
+  const CLOSURES = [
+    { date: '2026-12-31', name: "New Year's Eve" },
+    { date: '2027-01-01', name: "New Year's Day" },
+  ];
+  const ahead = (now: string) => upcomingClosures(new Date(now), CLOSURES).map(c => c.date);
+
+  it('shows both days before the holiday, and each until it ends', () => {
+    expect(ahead('2026-12-28T15:00:00Z')).toEqual(['2026-12-31', '2027-01-01']);
+    expect(ahead('2027-01-01T15:00:00Z')).toEqual(['2027-01-01']);
+    expect(ahead('2027-01-02T15:00:00Z')).toEqual([]);
+  });
+
+  it("goes by the stores' clock, not the server's", () => {
+    // 03:00 UTC on Jan 2 is still 10 PM on Jan 1 in Florida.
+    expect(ahead('2027-01-02T03:00:00Z')).toEqual(['2027-01-01']);
+    expect(ahead('2027-01-02T05:00:00Z')).toEqual([]);
+  });
+
+  it('names the right weekday', () => {
+    expect(formatClosureDate('2026-12-31')).toBe('Thursday, December 31');
+    expect(formatClosureDate('2027-01-01')).toBe('Friday, January 1');
   });
 });

@@ -27,6 +27,21 @@ export const DEFAULT_HOURS: OpeningHours[] = [
 /** Miami Airport, Hialeah and East Orlando. A day with no span is a closed day. */
 export const CLOSED_SUNDAY_HOURS: OpeningHours[] = MONDAY_TO_SATURDAY;
 
+export interface HolidayClosure {
+  /** `YYYY-MM-DD`, the calendar day in Florida. */
+  date: string;
+  name: string;
+}
+
+/**
+ * Days all seven stores close, as shown on their Google profiles (read
+ * 2026-12-28). A past day stops showing by itself, so old rows do no harm.
+ */
+export const HOLIDAY_CLOSURES: HolidayClosure[] = [
+  { date: '2026-12-31', name: "New Year's Eve" },
+  { date: '2027-01-01', name: "New Year's Day" },
+];
+
 export interface LocationConfig {
   slug: string;
   name: string;

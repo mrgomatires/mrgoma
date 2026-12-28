@@ -6,6 +6,10 @@ import LocationDetail from '@/app/(shop)/locations/[location]/container/Location
 import { locationsConfig, getLocationBySlug } from '@/app/(shop)/locations/locationsConfig';
 import JsonLd from '@/app/ui/components/JsonLd/JsonLd';
 import { buildBreadcrumbJsonLd, buildLocationsJsonLd, locationMetadata } from '@/app/utils/seo';
+import { upcomingClosures } from '@/app/utils/storeHours';
+
+/** Rebuilt hourly so a holiday notice goes away once the day has passed (068). */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return locationsConfig.map(l => ({ location: l.slug }));
@@ -41,12 +45,13 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
     { name: loc.name, url: `/locations/${slug}` },
   ]);
 
-  const [locationSchema] = buildLocationsJsonLd([loc]);
+  const closures = upcomingClosures(new Date());
+  const [locationSchema] = buildLocationsJsonLd([loc], closures);
 
   return (
     <>
       <JsonLd data={[breadcrumb, locationSchema]} />
-      <LocationDetail location={loc} />
+      <LocationDetail location={loc} closures={closures} />
     </>
   );
 }

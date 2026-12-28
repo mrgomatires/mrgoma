@@ -1176,7 +1176,10 @@ export interface LocationSchemaInput {
  * Each now points at its own `/locations/[slug]` page and carries a stable `@id`
  * so Google can tell them apart and link them to the brand entity.
  */
-export function buildLocationsJsonLd(locations: LocationSchemaInput[]): Record<string, unknown>[] {
+export function buildLocationsJsonLd(
+  locations: LocationSchemaInput[],
+  closures: { date: string }[] = []
+): Record<string, unknown>[] {
   return locations.map(loc => {
     // Parse "18200 S Dixie Hwy, Miami, FL 33157" → structured address
     const parts = loc.address.split(', ');
@@ -1237,6 +1240,17 @@ export function buildLocationsJsonLd(locations: LocationSchemaInput[]): Record<s
               dayOfWeek: span.days,
               opens: span.opens,
               closes: span.closes,
+            })),
+          }
+        : {}),
+      ...(closures.length
+        ? {
+            specialOpeningHoursSpecification: closures.map(({ date }) => ({
+              '@type': 'OpeningHoursSpecification',
+              validFrom: date,
+              validThrough: date,
+              opens: '00:00',
+              closes: '00:00',
             })),
           }
         : {}),

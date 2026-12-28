@@ -1,6 +1,7 @@
 'use client';
 
-import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
+import { type HolidayClosure, locationsConfig } from '@/app/(shop)/locations/locationsConfig';
+import HolidayNotice from '@/app/ui/components/HolidayNotice/HolidayNotice';
 import { WhatsAppIcon } from '@/app/ui/icons/WhatsAppIcon';
 import { chainWeeklyHours } from '@/app/utils/storeHours';
 import { WHATSAPP_DISPLAY, whatsAppLink } from '@/app/utils/whatsapp';
@@ -95,7 +96,7 @@ function ArrowIcon() {
   );
 }
 
-export default function Contact() {
+export default function Contact({ closures = [] }: { closures?: HolidayClosure[] }) {
   return (
     <main className="bg-[#0a0a0a] text-white min-h-screen">
       {/* ── Hero ── */}
@@ -261,6 +262,8 @@ export default function Contact() {
               Store Hours
             </p>
             <h2 className="text-3xl font-black tracking-tight mb-8">When we&apos;re open</h2>
+
+            <HolidayNotice closures={closures} subject="all 7 stores" className="mb-6" />
 
             <ul className="divide-y divide-white/8">
               {hours.map(row => {
