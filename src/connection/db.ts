@@ -18,26 +18,38 @@ const config: SqlConfig = {
   },
 };
 
-const poolPromise: Promise<ConnectionPool> = new ConnectionPool(config)
-  .connect()
-  .then(pool => {
-    logger.info('Connected to SQL Server');
-    return pool;
-  })
-  .catch(err => {
-    logger.error('Database connection failed', err);
-    throw new DatabaseConnectionError(err.message);
-  });
+let poolPromise: Promise<ConnectionPool> | undefined;
 
-export const getPool = async (): Promise<ConnectionPool> => poolPromise;
+/**
+ * The shared pool, opened by the first query that needs it (069).
+ *
+ * Requests that arrive while it is opening share the one attempt. **A failed
+ * attempt is forgotten**, so the next request tries again: it used to be kept,
+ * and one timeout left that server instance failing every query until Vercel
+ * replaced it. Once open, `mssql` replaces dropped connections by itself.
+ */
+export const getPool = (): Promise<ConnectionPool> => {
+  poolPromise ??= new ConnectionPool(config).connect().then(
+    pool => {
+      logger.info('Connected to SQL Server');
+      return pool;
+    },
+    err => {
+      poolPromise = undefined;
+      logger.error('Database connection failed', err);
+      throw new DatabaseConnectionError(err.message);
+    }
+  );
+  return poolPromise;
+};
 
 export const closePool = async (): Promise<void> => {
+  const open = poolPromise;
+  poolPromise = undefined;
   try {
-    const pool = await poolPromise;
-    await pool.close();
+    await (await open)?.close();
     logger.info('Database connection closed');
   } catch (err) {
     logger.error('Error closing database connection', err);
   }
 };
-export { poolPromise };
