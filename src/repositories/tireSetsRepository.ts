@@ -1,16 +1,10 @@
-import { unstable_cache } from 'next/cache';
-
 import { NVarChar } from 'mssql';
 
 import type { SingleTire } from '@/app/interfaces/tires';
 import { ORLANDO_VAULTS, storeCity } from '@/app/utils/storeCity';
-import {
-  parseTread,
-  SET_PAGE_CANDIDATES,
-  type SetUnit,
-  type TireCity,
-} from '@/app/utils/tireSets';
+import { parseTread, SET_PAGE_CANDIDATES, type SetUnit, type TireCity } from '@/app/utils/tireSets';
 import { logQuery } from '@/connection/queryLogger';
+import { cachedQuery } from '@/repositories/cachedQuery';
 import { STOREFRONT_SELLABLE_WHERE } from '@/repositories/feedQuery';
 
 /**
@@ -152,7 +146,7 @@ export async function fetchSetCandidatesFresh(g: SetGroup): Promise<SetUnit[]> {
  * Cached by group for 60 s. Staleness is absorbed downstream: checkout
  * re-checks availability and offers a replacement for a tire that sold.
  */
-const cachedByKey = unstable_cache(
+const cachedByKey = cachedQuery(
   async (_key: string, g: SetGroup) => fetchSetCandidatesFresh(g),
   ['tire-set-candidates'],
   { revalidate: 60, tags: ['tire-sets'] }
@@ -204,7 +198,7 @@ export async function fetchSizeUnitsFresh(size: string): Promise<SizeUnit[]> {
  * Cached by size for 120 s: every chat asking for one size shares one query —
  * the pool of 10 connections has saturated under bot traffic before.
  */
-const cachedSizeUnits = unstable_cache(
+const cachedSizeUnits = cachedQuery(
   async (size: string) => fetchSizeUnitsFresh(size),
   ['tire-size-units'],
   { revalidate: 120, tags: ['tire-sets'] }

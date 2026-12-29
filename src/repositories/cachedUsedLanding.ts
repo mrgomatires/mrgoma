@@ -1,5 +1,4 @@
-import { unstable_cache } from 'next/cache';
-
+import { cachedQuery } from '@/repositories/cachedQuery';
 import { fetchFacetsForRequest } from '@/repositories/tireFacets';
 import { fetchTires } from '@/repositories/tiresRepository';
 
@@ -14,7 +13,7 @@ import { fetchTires } from '@/repositories/tiresRepository';
  * Its own file, apart from `cachedCatalog`: the facet repository requires
  * the DB env vars on import, and the routes that read the catalog cache must not.
  */
-export const getCachedUsedLanding = unstable_cache(
+export const getCachedUsedLanding = cachedQuery(
   async () => {
     const filters = { condition: ['used'] };
     const [result, facets] = await Promise.all([
