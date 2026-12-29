@@ -4,7 +4,7 @@ import { Float, Int, VarChar } from 'mssql';
  * Turning a filter into SQL, in one place, importable without a database.
  *
  * It lives apart from `tiresRepository` for the same reason `feedQuery` does:
- * that module opens a connection pool at import time, so anything it holds is
+ * that module requires the DB env vars at import time, so anything it holds is
  * unreachable from a test. The results, the facet counts and the feed must all
  * agree about what a filter *means*, and the only way to assert that is to be
  * able to load the builder on its own.

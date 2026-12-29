@@ -11,8 +11,8 @@ import { fetchTires } from '@/repositories/tiresRepository';
  * Server one round every five minutes instead of one per visit. Filtered views
  * query like `/tires` does and are closed to crawlers in `robots.txt`.
  *
- * Its own file, apart from `cachedCatalog`: the facet repository opens the
- * database on import, and the routes that read the catalog cache must not.
+ * Its own file, apart from `cachedCatalog`: the facet repository requires
+ * the DB env vars on import, and the routes that read the catalog cache must not.
  */
 export const getCachedUsedLanding = unstable_cache(
   async () => {
