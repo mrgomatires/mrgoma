@@ -1,5 +1,4 @@
-import { unstable_cache } from 'next/cache';
-
+import { cachedQuery } from '@/repositories/cachedQuery';
 import { fetchSizeCounts, fetchSizes, fetchTireRanges } from '@/repositories/tiresRepository';
 
 /**
@@ -21,18 +20,18 @@ import { fetchSizeCounts, fetchSizes, fetchTireRanges } from '@/repositories/tir
  * Keyed `['ranges']` on purpose — the same key `/api/ranges` already used, so
  * the page and the endpoint share one cache entry instead of keeping two.
  */
-export const getCachedTireRanges = unstable_cache(() => fetchTireRanges(), ['ranges'], {
+export const getCachedTireRanges = cachedQuery(() => fetchTireRanges(), ['ranges'], {
   revalidate: 300,
   tags: ['ranges'],
 });
 
-export const getCachedStockedSizes = unstable_cache(() => fetchSizes(), ['stocked-sizes'], {
+export const getCachedStockedSizes = cachedQuery(() => fetchSizes(), ['stocked-sizes'], {
   revalidate: 300,
   tags: ['sizes'],
 });
 
 /** Sizes for sale with their tire counts — the size index (050). Same tag as the list. */
-export const getCachedSizeCounts = unstable_cache(() => fetchSizeCounts(), ['size-counts'], {
+export const getCachedSizeCounts = cachedQuery(() => fetchSizeCounts(), ['size-counts'], {
   revalidate: 300,
   tags: ['sizes'],
 });

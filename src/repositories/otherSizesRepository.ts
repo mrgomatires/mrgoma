@@ -1,7 +1,6 @@
-import { unstable_cache } from 'next/cache';
-
 import { getPool } from '@/connection/db';
 import { logQuery } from '@/connection/queryLogger';
+import { cachedQuery } from '@/repositories/cachedQuery';
 import { STOREFRONT_SELLABLE_WHERE } from '@/repositories/feedQuery';
 
 /**
@@ -85,7 +84,7 @@ export async function fetchModelSizeGroups(): Promise<ModelSizeGroup[]> {
   return (result.recordset as Row[]).map(toModelSizeGroup).filter(g => g !== null);
 }
 
-export const getCachedModelSizeGroups = unstable_cache(
+export const getCachedModelSizeGroups = cachedQuery(
   () => fetchModelSizeGroups(),
   ['model-size-groups'],
   { revalidate: 300, tags: ['other-sizes'] }

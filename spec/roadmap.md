@@ -407,7 +407,11 @@ To be resumed after the two tracks above; no fixed order yet.
   the assistant say the stores close on December 31 and January 1; the notice
   goes away by itself. _PR #231, deployed and checked 2026-12-28._
 - 🟡 **Database reconnection (`069-db-reconnect`).** A server whose first database
-  connection fails tries again on the next request. _Awaiting the owner's check._
+  connection fails tries again on the next request.
+  _PR #232, merged 2026-12-29; not deployed yet._
+- 🟡 **Background cache refreshes (`070-cache-refresh-wait`).** The server finishes
+  refreshing "other sizes" and tire sets before Vercel pauses it.
+  _Awaiting the owner's check._
 - ⬜ **Document Stakeholders/Requirements** if formal sources appear.
 
 ## Recently delivered (context)
