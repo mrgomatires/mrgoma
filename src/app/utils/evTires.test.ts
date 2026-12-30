@@ -14,6 +14,11 @@ describe('EV campaign facts (065)', () => {
     for (const faq of EV_CAMPAIGN_FAQS) expect(faq.answer.trim()).not.toBe('');
   });
 
+  // The special price and the lower tread belong to tires sold in store only.
+  it('quotes no price and no tread range (071)', () => {
+    expect(JSON.stringify(EV_CAMPAIGN_FAQS)).not.toMatch(/\$\d|\d\s*%/);
+  });
+
   it('counts the Miami stores as the site does', () => {
     const answer = EV_CAMPAIGN_FAQS.find(f => /proper equipment/.test(f.question))!.answer;
     expect(locationsConfig.filter(l => l.city === 'Miami')).toHaveLength(5);

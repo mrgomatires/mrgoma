@@ -58,8 +58,24 @@ export const SHIPPING = 'Free shipping nationwide';
 export const SHIPPING_SCHEDULE =
   'Orders placed before 4 PM ET ship the same day on scheduled shipping days. Orders placed on Sundays or holidays are processed the next business day.';
 
+/**
+ * How the schedule applies to a Saturday, confirmed on 2026-12-30 (071). For the
+ * assistant only: customers ask it about their own order.
+ */
+export const SATURDAY_SHIPPING =
+  'Saturday is a shipping day: an order placed on a Saturday before 4 PM ET ships that same Saturday, unless it is a holiday. After 4 PM it does not go out on Sunday, because carriers do not pick up that day.';
+
 /** The shipping policy, exactly as approved for the Terms & Conditions. */
 export const SHIPPING_POLICY = `Free shipping within the continental U.S. ${SHIPPING_SCHEDULE}`;
+
+/**
+ * Wheel alignment: price and the vehicles we take (071), as confirmed by the
+ * business on 2026-12-30. The service page and the assistant both read these.
+ */
+export const ALIGNMENT_PRICE =
+  'Wheel alignment starts at $100. The final price depends on the vehicle.';
+export const ALIGNMENT_VEHICLES =
+  'We align cars from 2010 or newer, except high-end luxury and exotic vehicles, lifted trucks and lowered vehicles.';
 
 export const LOCATIONS_COUNT = 7;
 
