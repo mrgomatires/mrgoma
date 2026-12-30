@@ -1,5 +1,5 @@
 import type { HolidayClosure } from '@/app/(shop)/locations/locationsConfig';
-import { formatClosureDate } from '@/app/utils/storeHours';
+import { formatClosureDate, nextShippingDay } from '@/app/utils/storeHours';
 
 interface HolidayNoticeProps {
   /** From `upcomingClosures`; the page decides the date, so server and browser agree. */
@@ -25,6 +25,10 @@ export default function HolidayNotice({ closures, subject, className = '' }: Hol
           </li>
         ))}
       </ul>
+      <p className="mt-1.5 text-gray-300">
+        Online orders do not ship on {closures.length > 1 ? 'these days' : 'this day'}. Shipping
+        resumes {formatClosureDate(nextShippingDay(closures[closures.length - 1].date, closures))}.
+      </p>
     </div>
   );
 }

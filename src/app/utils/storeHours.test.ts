@@ -14,6 +14,8 @@ import {
   formatHours,
   formatSpan,
   formatTime,
+  nextShippingDay,
+  shipsOn,
   upcomingClosures,
   weeklyHours,
 } from './storeHours';
@@ -158,6 +160,14 @@ describe('holiday closures (068)', () => {
     // 03:00 UTC on Jan 2 is still 10 PM on Jan 1 in Florida.
     expect(ahead('2027-01-02T03:00:00Z')).toEqual(['2027-01-01']);
     expect(ahead('2027-01-02T05:00:00Z')).toEqual([]);
+  });
+
+  it('skips closures and Sundays when an order goes out (072)', () => {
+    expect(shipsOn('2026-12-30', CLOSURES)).toBe(true);
+    expect(shipsOn('2026-12-31', CLOSURES)).toBe(false);
+    expect(shipsOn('2027-01-03', CLOSURES)).toBe(false);
+    expect(nextShippingDay('2026-12-30', CLOSURES)).toBe('2027-01-02');
+    expect(nextShippingDay('2027-01-02', CLOSURES)).toBe('2027-01-04');
   });
 
   it('names the right weekday', () => {

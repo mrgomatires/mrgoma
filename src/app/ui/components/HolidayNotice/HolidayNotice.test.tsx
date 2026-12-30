@@ -19,6 +19,9 @@ describe('HolidayNotice (068)', () => {
       "Thursday, December 31 (New Year's Eve)",
       "Friday, January 1 (New Year's Day)",
     ]);
+    expect(
+      screen.getByText(/do not ship on these days\. Shipping resumes Saturday, January 2\./)
+    ).toBeInTheDocument();
   });
 
   it('shows nothing when no closure is ahead', () => {

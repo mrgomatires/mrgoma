@@ -412,9 +412,13 @@ To be resumed after the two tracks above; no fixed order yet.
 - 🟡 **Background cache refreshes (`070-cache-refresh-wait`).** The server finishes
   refreshing "other sizes" and tire sets before Vercel pauses it.
   _Awaiting the owner's check._
-- 🟡 **The client's answers of December 30 (`071-client-answers`).** The assistant
+- ✅ **The client's answers of December 30 (`071-client-answers`).** The assistant
   stops quoting "$80" and "75–90 % tread" for Tesla tires (an in-store, Miami-only
   promotion), and learns the alignment price, off-lease and Saturday answers.
+  _PR #234, deployed and checked 2026-12-30._
+- 🟡 **No shipping on holidays (`072-holiday-shipping`).** Tire pages, Contact Us,
+  the store pages and the assistant say no orders ship on December 31 or January 1.
+  Also: Tesla service in all seven stores, and rideshare prices in the assistant.
   _Awaiting the owner's check._
 - ⬜ **Document Stakeholders/Requirements** if formal sources appear.
 

@@ -151,6 +151,29 @@ export function upcomingClosures(
   return closures.filter(({ date }) => date >= today);
 }
 
+/** The calendar day after `date`, both `YYYY-MM-DD`. */
+export const nextDay = (date: string): string =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * Whether orders go out on a day (072): every day but Sundays, when carriers do
+ * not pick up, and the days the stores close.
+ */
+export function shipsOn(date: string, closures: HolidayClosure[] = HOLIDAY_CLOSURES): boolean {
+  const sunday = new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+  return !sunday && !closures.some(closure => closure.date === date);
+}
+
+/** The first day after `date` on which orders go out. */
+export function nextShippingDay(
+  date: string,
+  closures: HolidayClosure[] = HOLIDAY_CLOSURES
+): string {
+  let day = nextDay(date);
+  while (!shipsOn(day, closures)) day = nextDay(day);
+  return day;
+}
+
 /** `"2026-12-31"` → `"Thursday, December 31"`. In UTC, so the day never shifts. */
 export function formatClosureDate(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {

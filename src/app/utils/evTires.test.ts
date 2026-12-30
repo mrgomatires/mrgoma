@@ -19,10 +19,14 @@ describe('EV campaign facts (065)', () => {
     expect(JSON.stringify(EV_CAMPAIGN_FAQS)).not.toMatch(/\$\d|\d\s*%/);
   });
 
-  it('counts the Miami stores as the site does', () => {
+  // Confirmed by the client on 2026-12-30 (072): Orlando services Teslas too.
+  it('says every store services Teslas, in the assistant and the guide', () => {
     const answer = EV_CAMPAIGN_FAQS.find(f => /proper equipment/.test(f.question))!.answer;
-    expect(locationsConfig.filter(l => l.city === 'Miami')).toHaveLength(5);
-    expect(answer).toContain('all five Miami locations');
+    expect(locationsConfig).toHaveLength(7);
+    expect(answer).toContain('all seven locations, in Miami and Orlando');
+    expect(JSON.stringify(evGuide.faqs)).toContain(
+      'All seven of our locations, in Miami and Orlando'
+    );
   });
 
   it('gives the guide the same Tesla sizes, and the label that settles them', () => {

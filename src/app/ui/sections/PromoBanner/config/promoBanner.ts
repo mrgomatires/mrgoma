@@ -1,4 +1,5 @@
 import type { PromoContent } from '@/app/ui/sections/PromoBanner/PromoBanner';
+import { RIDESHARE_PRICES } from '@/app/utils/brandClaims';
 import { whatsAppLink } from '@/app/utils/whatsapp';
 
 /**
@@ -18,7 +19,7 @@ export const promoBannerConfig: {
       "Can't find the tires you're looking for? Contact us. We are constantly processing new arrivals and can help you locate them immediately.",
     ctaLabel: 'Contact via WhatsApp',
     ctaHref: whatsAppLink(
-      "Hi! I cant find my tires on the website. Could you help me check if you have my size in the new stock?"
+      'Hi! I cant find my tires on the website. Could you help me check if you have my size in the new stock?'
     ),
     dismissible: true,
     bgColor: 'bg-zinc-900',
@@ -29,8 +30,7 @@ export const promoBannerConfig: {
   searchResults: {
     enabled: true,
     title: 'Uber & Lyft Exclusive Driver Pricing 🚘',
-    description:
-      'Oil Change $65 | Alignment $75 | Rotation $25 | Patch $20 | Plug $10\nYour car is your income — keep it earning.',
+    description: `${RIDESHARE_PRICES}\nYour car is your income — keep it earning.`,
     ctaLabel: 'WhatsApp to book',
     ctaHref: whatsAppLink(
       'Hi! Im an Uber/Lyft driver and I would like to know more about the special prices on tires.'

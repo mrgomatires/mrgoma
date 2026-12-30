@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 
 import { SingleTire } from '@/app/interfaces/tires';
+import HolidayShippingNote from '@/app/ui/components/HolidayShippingNote/HolidayShippingNote';
 import ScrollToTopOnOpen from '@/app/ui/components/ScrollToTopOnOpen/ScrollToTopOnOpen';
 import TreadWearExplorer from '@/app/ui/components/TreadWearExplorer/TreadWearExplorer';
 import Benefits from '@/app/ui/sections/Benefits/Benefits';
@@ -10,6 +11,7 @@ import TireFeatures from '@/app/ui/sections/TireFeatures/TireFeatures';
 import TireInformation from '@/app/ui/sections/TireInformation/TireInformation';
 import SoldTireAlternative from '@/app/ui/sections/TireSet/SoldTireAlternative';
 import TireSetSection from '@/app/ui/sections/TireSet/TireSetSection';
+import { upcomingClosures } from '@/app/utils/storeHours';
 import { brandName, modelName } from '@/app/utils/tireNaming';
 
 /**
@@ -120,9 +122,12 @@ const DetailView = ({ product }: { product: SingleTire }) => {
               <TireInformation
                 singleTire={product}
                 setSlot={
-                  <Suspense fallback={null}>
-                    <TireSetSection tire={product} />
-                  </Suspense>
+                  <>
+                    <HolidayShippingNote closures={upcomingClosures(new Date())} />
+                    <Suspense fallback={null}>
+                      <TireSetSection tire={product} />
+                    </Suspense>
+                  </>
                 }
                 soldSlot={
                   <Suspense fallback={null}>

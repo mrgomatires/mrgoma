@@ -78,13 +78,13 @@ describe('buildClosureNotice (068)', () => {
   it('writes out every day, so the model never works out a weekday', () => {
     expect(buildClosureNotice(new Date('2026-12-28T15:00:00Z'))).toContain(
       [
-        '- Monday, December 28 (today): stores open, usual hours',
-        '- Tuesday, December 29: stores open, usual hours',
-        '- Wednesday, December 30: stores open, usual hours',
-        "- Thursday, December 31: ALL 7 STORES CLOSED (New Year's Eve)",
-        "- Friday, January 1: ALL 7 STORES CLOSED (New Year's Day)",
-        '- Saturday, January 2: stores open, usual hours',
-        '- Sunday, January 3: stores open, usual hours',
+        '- Monday, December 28 (today): stores open, usual hours. Orders placed before 4 PM ET ship this day, later ones Tuesday, December 29',
+        '- Tuesday, December 29: stores open, usual hours. Orders placed before 4 PM ET ship this day, later ones Wednesday, December 30',
+        '- Wednesday, December 30: stores open, usual hours. Orders placed before 4 PM ET ship this day, later ones Saturday, January 2',
+        "- Thursday, December 31: ALL 7 STORES CLOSED (New Year's Eve), reopen Saturday, January 2. NO SHIPPING: orders placed this day ship Saturday, January 2",
+        "- Friday, January 1: ALL 7 STORES CLOSED (New Year's Day), reopen Saturday, January 2. NO SHIPPING: orders placed this day ship Saturday, January 2",
+        '- Saturday, January 2: stores open, usual hours. Orders placed before 4 PM ET ship this day, later ones Monday, January 4',
+        '- Sunday, January 3: stores open, usual hours. NO SHIPPING: orders placed this day ship Monday, January 4',
       ].join('\n')
     );
   });
