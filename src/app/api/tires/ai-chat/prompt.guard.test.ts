@@ -135,7 +135,6 @@ describe('questions about how we work are answered, not searched (065)', () => {
 
   it('admits what it does not know instead of guessing', () => {
     expect(policies).toMatch(/never\s+promise a number of days/);
-    expect(campaign).toMatch(/Tesla service in Orlando, you do NOT know/);
   });
 
   it('carries every campaign FAQ and keeps them to the campaign tires', () => {
@@ -172,6 +171,18 @@ describe('the client answers of 2026-12-30 (071)', () => {
   it('says a Saturday order ships on Saturday', () => {
     expect(PROMPT).toContain('${SATURDAY_SHIPPING}');
     expect(SATURDAY_SHIPPING).toMatch(/on a Saturday before 4 PM ET ships that same Saturday/);
+  });
+});
+
+describe('the client answers of 2026-12-30, second round (072)', () => {
+  it('says every store has Tesla tires and service, and only the price is for Miami', () => {
+    expect(PROMPT).toMatch(/available at ALL 7 stores, Orlando\s+included/);
+    expect(PROMPT).not.toMatch(/five Miami stores/);
+  });
+
+  it('gives rideshare prices only to rideshare drivers', () => {
+    expect(PROMPT).toContain('${RIDESHARE_PRICES}');
+    expect(PROMPT).toMatch(/only if the customer says they drive for Uber or Lyft/);
   });
 });
 

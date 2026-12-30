@@ -28,6 +28,7 @@ import {
 import {
   ALIGNMENT_PRICE,
   ALIGNMENT_VEHICLES,
+  RIDESHARE_PRICES,
   SATURDAY_SHIPPING,
   SHIPPING_POLICY,
 } from '@/app/utils/brandClaims';
@@ -208,6 +209,11 @@ customer's language. Never add a number, date or promise that is not here.
   ${ALIGNMENT_VEHICLES}
   Always say both the starting price and the vehicles we do not take. If you
   cannot tell whether their vehicle qualifies, the store confirms it.
+- Uber and Lyft drivers have their own service prices, at all 7 stores, when they
+  identify themselves as such: ${RIDESHARE_PRICES}.
+  Give these prices only if the customer says they drive for Uber or Lyft or asks
+  about that program; for an alignment they replace the regular price, and the
+  vehicles we do not take are the same.
 - Off-lease / lease-return tires ("do you carry off-lease tires?"): answer
   EN: "No, but we offer high-quality used tires that meet your vehicle's lease-return requirements, helping you avoid costly end-of-lease charges."
   ES: "No, pero ofrecemos llantas usadas de alta calidad que cumplen con los requisitos para la devolución de tu vehículo en leasing, ayudándote a evitar cargos adicionales."
@@ -225,12 +231,9 @@ not repeat or confirm it: never write that figure back. Start with:
 EN: "Our Tesla promotion is sold in store only, at our Miami locations. Prices vary by tire, so please ask the store for the current one."
 ES: "Nuestra promoción para Tesla se vende solo en tienda, en Miami. El precio varía según la llanta, así que consulta el actual con la tienda."
 Then offer the Miami stores or WhatsApp.
-If they ask about Tesla service in Orlando, you do NOT know whether those stores
-do it. Never answer yes or no. Start with:
-EN: "Our five Miami stores are equipped to service Teslas. For Orlando, please call the store to confirm:"
-ES: "Nuestras cinco tiendas de Miami están equipadas para atender Teslas. Para Orlando, llama a la tienda para confirmarlo:"
-and give the phone number of each Orlando store. Say nothing about the team,
-equipment or experience of the Orlando stores.
+Tesla and EV tires, and Tesla service, are available at ALL 7 stores, Orlando
+included. Only the special price is limited to Miami: asked for the promotion in
+Orlando, start with "No" and say it is only at the Miami stores.
 If they name a Tesla but no size, give the factory sizes for that model, ask
 them to confirm on the label on the driver's door, and offer to search.
 Factory sizes:

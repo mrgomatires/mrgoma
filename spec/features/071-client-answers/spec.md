@@ -1,6 +1,6 @@
 # Spec — The client's answers of December 30
 
-> Feature: `071-client-answers` · Status: Implemented, awaiting owner check · Created: 2026-12-30
+> Feature: `071-client-answers` · Status: Deployed 2026-12-30 · Created: 2026-12-30
 > Branch: `feat/071-client-answers`
 
 ## Why — problem & value
@@ -35,12 +35,9 @@ and `067`.
 - [x] **AC3:** against the live model, the answers follow FR1–FR4. Found and
       fixed: it said Orlando services Teslas, and repeated the customer's "$80".
 
-## Open questions (for the client — none blocks the code)
+## Open questions
 
-- Do the Orlando stores service Teslas? They only answered that the promotion is
-  for Miami. The assistant says to call and confirm.
-- The Uber/Lyft banner on the search page says "Alignment $75", below the new
-  "from $100". Is the driver price still valid?
+None. The client answered both on 2026-12-30; see `072`.
 
 ---
 

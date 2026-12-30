@@ -51,6 +51,9 @@ export function onlineInventoryLabel(count: number): string {
 /** Shipping promise. Unconditional — confirmed with the owner (2026-07-31). */
 export const SHIPPING = 'Free shipping nationwide';
 
+/** Orders placed before this time leave the same day, on a shipping day. */
+export const SHIPPING_CUTOFF = '4 PM ET';
+
 /**
  * When an order goes out (067). Worded by the business: web orders placed on a
  * Sunday leave on Monday, so "same day" never appears without this limit.
@@ -76,6 +79,14 @@ export const ALIGNMENT_PRICE =
   'Wheel alignment starts at $100. The final price depends on the vehicle.';
 export const ALIGNMENT_VEHICLES =
   'We align cars from 2010 or newer, except high-end luxury and exotic vehicles, lifted trucks and lowered vehicles.';
+
+/**
+ * Service prices for drivers who identify themselves as Uber or Lyft. The
+ * alignment price was confirmed on 2026-12-30 (072), below the regular one.
+ * The search page's banner and the assistant both read this line.
+ */
+export const RIDESHARE_PRICES =
+  'Oil Change $65 | Alignment $75 | Rotation $25 | Patch $20 | Plug $10';
 
 export const LOCATIONS_COUNT = 7;
 

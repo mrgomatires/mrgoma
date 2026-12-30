@@ -58,7 +58,7 @@ export const EV_CAMPAIGN_FAQS: readonly EvFaq[] = [
   {
     question: 'Do you have the proper equipment to install tires on Teslas?',
     answer:
-      'Yes, all five Miami locations have the proper equipment and experience to safely lift and service Tesla vehicles, following the appropriate lifting procedures to protect the battery.',
+      'Yes, all seven locations, in Miami and Orlando, have the proper equipment and experience to safely lift and service Tesla vehicles, following the appropriate lifting procedures to protect the battery.',
   },
   {
     question: 'Do I need an appointment?',

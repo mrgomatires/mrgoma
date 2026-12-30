@@ -1,7 +1,11 @@
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
+import { SHIPPING_CUTOFF } from '@/app/utils/brandClaims';
 import {
   formatClosureDate,
   formatHours,
+  nextDay,
+  nextShippingDay,
+  shipsOn,
   storeToday,
   upcomingClosures,
   weeklyHours,
@@ -71,9 +75,6 @@ export function buildHoursSummary(): string {
   ].join('\n');
 }
 
-const nextDay = (date: string) =>
-  new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-
 /**
  * Today's date and the holiday closures ahead, added to the prompt on every
  * request: a server instance can live for days, so it cannot be fixed at load.
@@ -93,22 +94,29 @@ export function buildClosureNotice(now: Date): string {
   const days: string[] = [];
   for (let date = today; date <= last && days.length < 14; date = nextDay(date)) {
     const name = closed.get(date);
+    let reopens = nextDay(date);
+    while (closed.has(reopens)) reopens = nextDay(reopens);
     const status = name
-      ? `ALL ${locationsConfig.length} STORES CLOSED (${name})`
+      ? `ALL ${locationsConfig.length} STORES CLOSED (${name}), reopen ${formatClosureDate(reopens)}`
       : 'stores open, usual hours';
-    days.push(`- ${formatClosureDate(date)}${date === today ? ' (today)' : ''}: ${status}`);
+    const next = formatClosureDate(nextShippingDay(date));
+    const shipping = shipsOn(date)
+      ? `Orders placed before ${SHIPPING_CUTOFF} ship this day, later ones ${next}`
+      : `NO SHIPPING: orders placed this day ship ${next}`;
+    days.push(
+      `- ${formatClosureDate(date)}${date === today ? ' (today)' : ''}: ${status}. ${shipping}`
+    );
   }
 
   return `
 
 ## HOLIDAY CLOSURES
 ${days.join('\n')}
-This overrides the weekly hours and the HOLIDAYS answer above. When asked about
+This overrides the weekly hours, the HOLIDAYS answer and the shipping rules above
+for these days, holidays and Sundays included. When asked about
 hours or a visit on these days, say which days are closed. Copy each weekday and
 date from this list, never work one out, and do not list the other days unless
 asked.
-ONLINE ORDERS placed on a closed day: "processed the next business day". Which
-day that is has NOT been confirmed. WRONG: "the next business day (Saturday,
-January 2)". RIGHT: "the next business day". The list above is for store visits
-only.`;
+ONLINE ORDERS: when asked when an order ships, copy the shipping day from the
+line of the day it is placed. That is when it leaves, not when it arrives.`;
 }

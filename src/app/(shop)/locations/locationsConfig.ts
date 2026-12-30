@@ -35,7 +35,8 @@ export interface HolidayClosure {
 
 /**
  * Days all seven stores close, as shown on their Google profiles (read
- * 2026-12-28). A past day stops showing by itself, so old rows do no harm.
+ * 2026-12-28). No order ships on them either (confirmed 2026-12-30). A past day
+ * stops showing by itself, so old rows do no harm.
  */
 export const HOLIDAY_CLOSURES: HolidayClosure[] = [
   { date: '2026-12-31', name: "New Year's Eve" },

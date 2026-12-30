@@ -6,4 +6,4 @@
 - [x] **T4** — Tests
 - [x] **T5** — Live model check (AC3)
 - [x] **T6** — Definition of Done
-- [ ] **T7** — Owner check
+- [x] **T7** — Owner check

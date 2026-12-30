@@ -150,7 +150,7 @@ export const guides: Guide[] = [
       {
         question: 'Can MrGoma install tires on a Tesla?',
         answer:
-          'Yes. All five of our Miami locations have the equipment and experience to lift and service Tesla vehicles, following the lifting procedures that protect the battery. We also service Tesla tire pressure sensors and offer wheel alignment.',
+          'Yes. All seven of our locations, in Miami and Orlando, have the equipment and experience to lift and service Tesla vehicles, following the lifting procedures that protect the battery. We also service Tesla tire pressure sensors and offer wheel alignment.',
       },
       {
         question: 'Do used EV tires come with a warranty?',
