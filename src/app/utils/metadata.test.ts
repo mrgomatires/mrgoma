@@ -4,7 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { guides } from '@/app/(shop)/guides/guidesConfig';
 import { locationsConfig } from '@/app/(shop)/locations/locationsConfig';
 import { servicesConfig } from '@/app/(shop)/services/servicesConfig';
-import { statesPrimaryDifferentiator } from '@/app/utils/brandClaims';
+import {
+  ALIGNMENT_PRICE,
+  ALIGNMENT_VEHICLES,
+  statesPrimaryDifferentiator,
+} from '@/app/utils/brandClaims';
 import {
   DESCRIPTION_MAX,
   DESCRIPTION_MIN,
@@ -337,6 +341,14 @@ describe('service pages', () => {
     const title = titleOf('wheel-alignment');
     expect(title).toContain('Hunter HawkEye Elite®');
     expect(title.length).toBeLessThanOrEqual(TITLE_MAX);
+  });
+
+  it('states the alignment price and limits, and no longer promises every vehicle (071)', () => {
+    const page = servicesConfig.find(s => s.slug === 'wheel-alignment')!;
+    const answers = page.faqs.map(f => f.a);
+    expect(answers).toContain(ALIGNMENT_PRICE);
+    expect(answers).toContain(ALIGNMENT_VEHICLES);
+    expect(page.longDescription).not.toMatch(/all vehicle/i);
   });
 
   it('gives each of the eight services a title of its own', () => {

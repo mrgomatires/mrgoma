@@ -8,24 +8,26 @@
 export type EvFaq = { question: string; answer: string };
 
 /**
- * The Tesla campaign's FAQs (December 2026), **as the client wrote them**.
+ * The Tesla campaign's FAQs (December 2026), as the client wrote them, with
+ * the price, tread and installation answers corrected on 2026-12-30 (071).
  *
- * They describe the campaign's used EV tires and nothing else: the price
- * includes installation, which is not true of the rest of the catalogue. Only
- * the assistant uses them; the guide stays free of campaign prices because it
- * outlives the campaign. When the campaign ends, the first answer is the one
- * that goes stale.
+ * The special price belongs to tires sold **in store, in Miami only**; the ones
+ * on this site have more tread and cost more. So no answer here quotes a price
+ * or a tread range: neither would be true of the tire the customer is looking
+ * at. Only the assistant uses this list.
  */
 export const EV_CAMPAIGN_FAQS: readonly EvFaq[] = [
   {
     question: 'How much do the tires cost?',
-    answer: 'Special pricing starting at $80 per tire, including mounting and balancing.',
+    answer:
+      'It depends on the size and the tire. Tires sold online show their price on the site. We also have a Tesla promotion sold in store only, at our Miami locations: ask the store for those prices.',
   },
   { question: 'Are they new or used?', answer: 'Premium used tires in excellent condition.' },
   { question: 'What brands do you carry?', answer: 'Pirelli and Continental.' },
   {
     question: 'How much tread is left?',
-    answer: 'Between 75% and 90% of the original tread remaining.',
+    answer:
+      'It varies from tire to tire. Each used tire sold online shows its own tread depth and remaining life. For the in-store promotion, the store can tell you the tread of each tire.',
   },
   {
     question: 'Are they specifically designed for electric vehicles?',
@@ -37,7 +39,8 @@ export const EV_CAMPAIGN_FAQS: readonly EvFaq[] = [
   },
   {
     question: 'Does the price include installation and balancing?',
-    answer: 'Yes! Mounting and balancing are included at all MrGoma Tires locations.',
+    answer:
+      'With the in-store Tesla promotion at our Miami locations, yes. For tires bought online, check with the store that will install them.',
   },
   {
     question: 'What warranty do you offer?',

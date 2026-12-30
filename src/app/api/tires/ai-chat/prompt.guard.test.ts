@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { SATURDAY_SHIPPING } from '@/app/utils/brandClaims';
+
 /**
  * Guard against the prompt contradicting itself.
  *
@@ -132,15 +134,44 @@ describe('questions about how we work are answered, not searched (065)', () => {
   });
 
   it('admits what it does not know instead of guessing', () => {
-    expect(policies).toMatch(/alignment[^#]*You do NOT know the\s+price/);
-    expect(policies).toMatch(/you do NOT know whether a tire came from a\s+lease/);
     expect(policies).toMatch(/never\s+promise a number of days/);
+    expect(campaign).toMatch(/Tesla service in Orlando, you do NOT know/);
   });
 
   it('carries every campaign FAQ and keeps them to the campaign tires', () => {
     expect(campaign).toContain('${EV_CAMPAIGN_FAQS.map(');
     expect(campaign).toContain('${TESLA_SIZES.map(');
     expect(campaign).toMatch(/ONLY about those campaign tires/);
+  });
+});
+
+describe('the client answers of 2026-12-30 (071)', () => {
+  const campaign = PROMPT.slice(
+    PROMPT.indexOf('## TESLA / EV CAMPAIGN'),
+    PROMPT.indexOf('## WHATSAPP')
+  );
+
+  it('takes the alignment price and vehicles from the shared claims', () => {
+    expect(PROMPT).toContain('${ALIGNMENT_PRICE}');
+    expect(PROMPT).toContain('${ALIGNMENT_VEHICLES}');
+  });
+
+  it('answers the off-lease question as the client worded it, in both languages', () => {
+    expect(PROMPT).toContain("No, but we offer high-quality used tires that meet your vehicle's");
+    expect(PROMPT).toContain('No, pero ofrecemos llantas usadas de alta calidad');
+  });
+
+  it('keeps the Tesla promotion in store and in Miami, with no price', () => {
+    expect(campaign).toMatch(/ONLY for tires sold in store at the Miami locations/);
+    expect(campaign).toMatch(/never give a starting price/);
+    expect(campaign).toMatch(/do\s+not repeat or confirm it/);
+    // The one figure left is the example of what a customer may say.
+    expect(campaign.match(/\$\d+/g)).toEqual(['$80']);
+  });
+
+  it('says a Saturday order ships on Saturday', () => {
+    expect(PROMPT).toContain('${SATURDAY_SHIPPING}');
+    expect(SATURDAY_SHIPPING).toMatch(/on a Saturday before 4 PM ET ships that same Saturday/);
   });
 });
 

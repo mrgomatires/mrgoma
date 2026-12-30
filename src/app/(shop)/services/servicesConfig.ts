@@ -1,3 +1,5 @@
+import { ALIGNMENT_PRICE, ALIGNMENT_VEHICLES } from '@/app/utils/brandClaims';
+
 export interface ServiceConfig {
   slug: string;
   title: string;
@@ -65,7 +67,7 @@ export const servicesConfig: ServiceConfig[] = [
     title: 'Wheel Alignment',
     shortDescription: 'Precise 2- or 4-wheel alignments using Hunter HawkEye Elite® technology.',
     longDescription:
-      'Proper wheel alignment protects your tires from premature wear, improves fuel efficiency, and keeps your vehicle tracking straight. We use the Hunter HawkEye Elite® alignment system — the same technology trusted by dealerships and top shops nationwide — for precise 2-wheel and 4-wheel alignments on all vehicle types.',
+      'Proper wheel alignment protects your tires from premature wear, improves fuel efficiency, and keeps your vehicle tracking straight. We use the Hunter HawkEye Elite® alignment system — the same technology trusted by dealerships and top shops nationwide — for precise 2-wheel and 4-wheel alignments.',
     whatIncluded: [
       'Pre-alignment inspection of suspension and steering components',
       'Hunter HawkEye Elite® computerized alignment measurement',
@@ -75,6 +77,14 @@ export const servicesConfig: ServiceConfig[] = [
       'Printed before-and-after alignment report',
     ],
     faqs: [
+      {
+        q: 'How much does a wheel alignment cost?',
+        a: ALIGNMENT_PRICE,
+      },
+      {
+        q: 'Which vehicles can you align?',
+        a: ALIGNMENT_VEHICLES,
+      },
       {
         q: 'How often should I get a wheel alignment?',
         a: 'Most manufacturers recommend an alignment check every 12,000 miles or once a year, and always after hitting a large pothole or curb.',
